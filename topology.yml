@@ -1,7 +1,7 @@
 name: mcte-mysql-test
 
 hosts:
-  - name: mysql-v1-VM
+  - name: mysql
     base_box:
       image: Ubuntu-MySQL-Database
       mgmt_user: ubuntu
