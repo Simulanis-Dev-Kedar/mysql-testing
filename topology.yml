@@ -1,11 +1,12 @@
-name: mcte-mysql-test
+---
+name: mcte-apache-test
 
 hosts:
-  - name: mysql
+  - name: apache
     base_box:
-      image: Ubuntu-MySQL-Database
+      image: Ubuntu-Apache-WebServer
       mgmt_user: ubuntu
-    flavor: standard.small
+    flavor: mcte.webdashboard
 
 routers:
   - name: edge
@@ -23,7 +24,7 @@ networks:
     cidr: 10.50.20.0/24
 
 net_mappings:
-  - host: mysql
+  - host: apache
     network: lan
     ip: 10.50.20.10
 
@@ -32,4 +33,7 @@ router_mappings:
     network: lan
     ip: 10.50.20.1
 
-groups: []
+groups:
+  - name: mcte-vms
+    nodes:
+      - apache
